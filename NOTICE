@@ -45,6 +45,10 @@ Modifications in this derivative
    - scripts/opencode-themes.py: regenerates the oc-* themes.
    - README.ZH.md: Chinese build/usage notes, translated-scope table and the
      remaining untranslated areas.
+   - .github/workflows/build-zh.yml: builds ttt-zh-* binaries on v* tags and
+     attaches them to the Release. Upstream's release workflow is disabled here
+     (release-upstream.yml.disabled) so a tag produces one release, not two.
+   - .github/workflows/ci.yml: also runs on the zh branch.
 
 
 Upstream sync notes

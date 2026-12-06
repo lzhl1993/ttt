@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, zh]
   pull_request:
-    branches: [main]
+    branches: [main, zh]
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:

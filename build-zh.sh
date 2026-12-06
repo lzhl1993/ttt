@@ -4,5 +4,5 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export PATH="${GOROOT_BIN:-/c/Users/lzhl/tools/go/bin}:$PATH"
-go build -ldflags="-s -w -X main.version=$(git describe --tags --always)-zh" -o ttt-zh.exe ./cmd/ttt
+go build -ldflags="-s -w -X main.version=$(git describe --tags --abbrev=0 2>/dev/null || echo v1.9.0)-zh" -o ttt-zh.exe ./cmd/ttt
 echo "built: $(pwd)/ttt-zh.exe"

@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${{ github.event.inputs.version || github.ref_name }}"
-          LDFLAGS="-s -w -X main.version=${VERSION}"
+          LDFLAGS="-s -w -X main.version=${VERSION} -X github.com/eugenioenko/ttt/internal/i18n.Lang=zh-CN"
 
           build() {
             local goos="$1" goarch="$2" ext="$3"

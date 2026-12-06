@@ -7,8 +7,8 @@ import (
 )
 
 type Command struct {
-	ID       string
-	Title    string
+	ID    string
+	Title string
 	// Display is Title rendered in the active UI language.
 	Display  string
 	Shortcut string

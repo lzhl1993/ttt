@@ -19,6 +19,10 @@ Modifications in this derivative
 
 1. Localization (internal/i18n)
    - Added a zh-CN string table with exact-match lookup and English fallback.
+   - The language is a link-time variable (internal/i18n.Lang) that defaults to
+     English, so an unfledged `go build` and the upstream test suite behave
+     exactly as before; build-zh.sh sets -X ...i18n.Lang=zh-CN. TTT_LANG
+     overrides it at runtime.
    - Translations are applied at UI render chokepoints (menus, context menus,
      command palette, dialogs, settings view, keybindings window, info dialogs,
      welcome page, sidebar/panel tabs, status bar, empty states).

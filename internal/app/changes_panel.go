@@ -1,9 +1,9 @@
 package app
 
 import (
-	"github.com/eugenioenko/ttt/internal/i18n"
 	"context"
 	"fmt"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/icons"
 	"path/filepath"
 	"strings"

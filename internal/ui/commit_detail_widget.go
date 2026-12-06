@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/icons"
 	"strconv"
 	"time"

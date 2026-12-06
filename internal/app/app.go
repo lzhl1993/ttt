@@ -1,9 +1,9 @@
 package app
 
 import (
-	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 	"github.com/eugenioenko/ttt/internal/highlight"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"log/slog"
 	"os"
 	"os/exec"

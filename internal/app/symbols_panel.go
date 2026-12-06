@@ -1,8 +1,8 @@
 package app
 
 import (
-	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"path/filepath"
 	"strconv"
 	"strings"

@@ -81,6 +81,16 @@
 
 注意：ttt 自带测试要求主题**不得设置** `terminal.background`（保持终端透明），脚本已处理。
 
+## 构建参数（重要）
+
+界面语言通过链接期变量控制，默认是**英文**，与上游完全一致（上游测试因此可以原样通过）：
+
+    go build ./cmd/ttt                                   # 英文
+    go build -ldflags "-X github.com/eugenioenko/ttt/internal/i18n.Lang=zh-CN" ./cmd/ttt   # 中文
+
+`./build-zh.sh` 已自动带上该参数，产出 `ttt-zh.exe`。
+运行时可用环境变量覆盖：`TTT_LANG=zh-CN ttt-zh`。
+
 ## 重新构建
 
     cd C:\Users\lzhl\ttt-zh-src

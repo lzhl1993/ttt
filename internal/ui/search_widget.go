@@ -1,12 +1,12 @@
 package ui
 
 import (
-	"github.com/eugenioenko/ttt/internal/i18n"
 	"bufio"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"os/exec"
 	"path/filepath"
 	"strings"

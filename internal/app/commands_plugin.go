@@ -1,10 +1,10 @@
 package app
 
 import (
-	"github.com/eugenioenko/ttt/internal/i18n"
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"log/slog"
 	"net/url"
 	"os"

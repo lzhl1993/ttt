@@ -60,6 +60,24 @@
   - `ui/menubar_widget.go`、`widgets/dialog.go`、`ui/keybindings_widget.go`、`widgets/tree.go`
     改用 `textwidth` 计算宽度，修复中文双宽字符重叠/截断
 
+## 主题
+
+除内置主题外，编译时额外打包了 **63 个从 opencode 移植的主题**（`internal/config/themes/oc-*.json`），
+在「切换主题」里搜索 `oc-` 即可看到，例如：
+
+| 名称 | 说明 |
+|---|---|
+| `oc-opencode` / `oc-opencode-light` | opencode 默认主题（深/浅） |
+| `oc-tokyonight` / `-light` | Tokyo Night |
+| `oc-catppuccin`、`-frappe`、`-macchiato` | Catppuccin 系列 |
+| `oc-gruvbox`、`oc-nord`、`oc-one-dark`、`oc-dracula`、`oc-solarized`、`oc-kanagawa`、`oc-everforest`、`oc-github`、`oc-monokai`、`oc-rosepine`、`oc-matrix`、`oc-synthwave84`、`oc-zenburn`、`oc-vercel` 等 | 均带 light 变体 |
+
+主题由 `scripts/opencode-themes.py` 从 opencode 二进制中提取后转换成 ttt 格式：
+
+    python scripts/opencode-themes.py <输出目录>
+
+注意：ttt 自带测试要求主题**不得设置** `terminal.background`（保持终端透明），脚本已处理。
+
 ## 重新构建
 
     cd C:\Users\lzhl\ttt-zh-src

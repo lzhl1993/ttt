@@ -411,6 +411,7 @@ var zhCN = map[string]string{	// ---- menu bar ----
 	"No subdirectories": "无子目录", "Search plugins": "搜索插件",
 	"Loading plugins...": "正在加载插件…", "Loading current changes…": "正在加载当前更改…",
 	"Folder path": "文件夹路径", "Message": "提交信息", "No plugins installed": "未安装任何插件",
+	"Select Theme": "选择主题",
 	"Replace All": "全部替换",
 	"Other tabs have unsaved changes.": "其他标签页有未保存的更改。",
 	"You have unsaved changes.": "你有未保存的更改。",

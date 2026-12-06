@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/command"
 	"github.com/eugenioenko/ttt/internal/config"
 	"github.com/eugenioenko/ttt/internal/highlight"
@@ -91,7 +92,7 @@ func (a *App) ShowThemePicker() {
 	})
 
 	dialog := widgets.NewDialogWidget(50)
-	dialog.Title = "Select Theme"
+	dialog.Title = i18n.T("Select Theme")
 	dialog.Borders = *a.Borders
 	dialog.SetContent(sel)
 	dialog.OnDismiss = sel.Config.OnDismiss

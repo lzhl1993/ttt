@@ -4,6 +4,45 @@
 > with a Simplified Chinese UI, CJK width fixes and 63 themes ported from [opencode](https://github.com/sst/opencode).
 > Upstream documentation below. Build/usage notes in Chinese: [README.ZH.md](README.ZH.md). See [NOTICE](NOTICE).
 
+## 下载安装 / Download
+
+预编译的简体中文版（无需 Go 环境），从 [Releases](https://github.com/lzhl1993/ttt/releases) 下载：
+
+| 平台 | 文件 |
+| --- | --- |
+| Windows x64 | [`ttt-zh-windows-amd64.exe`](https://github.com/lzhl1993/ttt/releases/latest/download/ttt-zh-windows-amd64.exe) |
+| Windows ARM64 | [`ttt-zh-windows-arm64.exe`](https://github.com/lzhl1993/ttt/releases/latest/download/ttt-zh-windows-arm64.exe) |
+| Linux x64 | [`ttt-zh-linux-amd64`](https://github.com/lzhl1993/ttt/releases/latest/download/ttt-zh-linux-amd64) |
+| Linux ARM64 | [`ttt-zh-linux-arm64`](https://github.com/lzhl1993/ttt/releases/latest/download/ttt-zh-linux-arm64) |
+| macOS Intel | [`ttt-zh-darwin-amd64`](https://github.com/lzhl1993/ttt/releases/latest/download/ttt-zh-darwin-amd64) |
+| macOS Apple Silicon | [`ttt-zh-darwin-arm64`](https://github.com/lzhl1993/ttt/releases/latest/download/ttt-zh-darwin-arm64) |
+
+一行安装（Linux / macOS，装到 `~/.local/bin`）：
+
+```sh
+ver=1.9.0-zh
+os=$(uname -s | tr '[:upper:]' '[:lower:]')          # linux | darwin
+arch=$(uname -m); case $arch in x86_64) arch=amd64;; aarch64|arm64) arch=arm64;; esac
+mkdir -p ~/.local/bin
+curl -fL "https://github.com/lzhl1993/ttt/releases/download/v${ver}/ttt-zh-${os}-${arch}" -o ~/.local/bin/ttt-zh
+chmod +x ~/.local/bin/ttt-zh
+ttt-zh --version
+```
+
+校验下载（推荐）：
+
+```sh
+curl -fLO https://github.com/lzhl1993/ttt/releases/latest/download/checksums-zh.txt
+sha256sum -c checksums-zh.txt --ignore-missing
+```
+
+Windows 直接运行 exe，或放进 PATH 后使用 `ttt-zh`。
+macOS 首次运行若被 Gatekeeper 拦截：`xattr -d com.apple.quarantine ttt-zh`。
+
+源码构建、中文界面覆盖范围、主题列表等细节见 [README.ZH.md](README.ZH.md)。
+
+---
+
 # TTT Editor: Terminal Text Tool
 
 The IDE that lives in your terminal. A TUI that feels like GUI. A real alternative to VS Code, Zed, and Sublime that happens to run in your terminal. Single Go binary, zero config.

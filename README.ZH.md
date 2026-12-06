@@ -5,15 +5,56 @@
 
 构建产物与上游**并行安装、互不影响**：中文版可执行文件名为 `ttt-zh`。
 
-## 使用
+## 安装
+
+### 下载预编译版本（推荐）
+
+从 [Releases](https://github.com/lzhl1993/ttt/releases) 取对应平台的文件：
+
+| 平台 | 文件 |
+| --- | --- |
+| Windows x64 | `ttt-zh-windows-amd64.exe` |
+| Windows ARM64 | `ttt-zh-windows-arm64.exe` |
+| Linux x64 | `ttt-zh-linux-amd64` |
+| Linux ARM64 | `ttt-zh-linux-arm64` |
+| macOS Intel | `ttt-zh-darwin-amd64` |
+| macOS Apple Silicon | `ttt-zh-darwin-arm64` |
+
+Linux / macOS 一行安装：
+
+```sh
+ver=1.9.0-zh
+os=$(uname -s | tr '[:upper:]' '[:lower:]')
+arch=$(uname -m); case $arch in x86_64) arch=amd64;; aarch64|arm64) arch=arm64;; esac
+mkdir -p ~/.local/bin
+curl -fL "https://github.com/lzhl1993/ttt/releases/download/v${ver}/ttt-zh-${os}-${arch}" -o ~/.local/bin/ttt-zh
+chmod +x ~/.local/bin/ttt-zh
+```
+
+校验：
+
+```sh
+curl -fLO https://github.com/lzhl1993/ttt/releases/latest/download/checksums-zh.txt
+sha256sum -c checksums-zh.txt --ignore-missing
+```
+
+### 从源码构建
+
+```sh
+git clone https://github.com/lzhl1993/ttt.git
+cd ttt && git checkout zh
+./build-zh.sh          # 需要 Go 1.25
+./ttt-zh.exe --version # ttt v1.9.0-zh
+```
+
+### 与上游共存
+
+中文版可执行文件名为 `ttt-zh`，与上游的 `ttt` **互不冲突**，可同时安装：
 
     ttt-zh          # 中文版
-    ttt             # 原版（英文）
+    ttt             # 原版（英文，需另行安装）
 
-- 二进制：`C:\Users\lzhl\scoop\apps\ttt\current\ttt-zh.exe`
-- 入口：`C:\Users\lzhl\scoop\shims\ttt-zh`（scoop shim）
-- 源码：`C:\Users\lzhl\ttt-zh-src`（git 仓库，含 1 个汉化 commit）
-- Go 工具链：`C:\Users\lzhl\tools\go`（便携版 1.25.4）
+Windows + scoop 场景下，把 `ttt-zh.exe` 放到 `scoop\apps\ttt\current\`，再在 `scoop\shims\` 放一个指向它的 shim 即可（`scoop update ttt` 只覆盖 `ttt.exe`，不会动 `ttt-zh.exe`）。
 
 ## 已汉化范围
 

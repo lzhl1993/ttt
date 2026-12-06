@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/icons"
 	"github.com/eugenioenko/ttt/internal/term"
 	"github.com/eugenioenko/ttt/internal/textwidth"
@@ -44,7 +45,20 @@ type ContextMenuWidget struct {
 	firstEvent     bool
 }
 
+func localizeMenuItems(items []ContextMenuItem) []ContextMenuItem {
+	out := make([]ContextMenuItem, len(items))
+	for i, it := range items {
+		it.Label = i18n.TBtn(it.Label)
+		if len(it.Submenu) > 0 {
+			it.Submenu = localizeMenuItems(it.Submenu)
+		}
+		out[i] = it
+	}
+	return out
+}
+
 func NewContextMenuWidget(items []ContextMenuItem, x, y int) *ContextMenuWidget {
+	items = localizeMenuItems(items)
 	sel := 0
 	for i, it := range items {
 		if !it.IsSep {

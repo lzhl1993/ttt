@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/eugenioenko/ttt/internal/command"
+	"github.com/eugenioenko/ttt/internal/i18n"
 )
 
 type paletteItemKind uint8
@@ -84,9 +85,9 @@ func buildPaletteHelpItems(commands []command.Command) ([]PaletteItem, []Palette
 	topics := make([]PaletteItem, 0, len(paletteHelpTopics))
 	for _, topic := range paletteHelpTopics {
 		topics = append(topics, PaletteItem{
-			Label:       topic.Title,
+			Label:       i18n.T(topic.Title),
 			ID:          "help:" + topic.ID,
-			Description: topic.Description,
+			Description: i18n.T(topic.Description),
 			kind:        paletteHelpTopicItem,
 			topicID:     topic.ID,
 			searchText:  []string{topic.Title, topic.Description, topic.ID},
@@ -95,11 +96,11 @@ func buildPaletteHelpItems(commands []command.Command) ([]PaletteItem, []Palette
 
 	items := make([]PaletteItem, 0, len(commands))
 	for _, cmd := range commands {
-		description := paletteCommandDescription(cmd.ID)
+		description := i18n.T(paletteCommandDescription(cmd.ID))
 		searchText := []string{cmd.Title, cmd.ID, cmd.Shortcut, description}
 		searchText = append(searchText, cmd.Keywords...)
 		items = append(items, PaletteItem{
-			Label:       cmd.Title,
+			Label:       displayTitle(cmd),
 			Detail:      cmd.Shortcut,
 			ID:          cmd.ID,
 			Description: description,

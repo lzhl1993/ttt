@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/eugenioenko/ttt/internal/command"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/term"
 	"github.com/eugenioenko/ttt/internal/textwidth"
 
@@ -563,12 +564,20 @@ func filterPaletteHelpCandidates(query string, candidates []PaletteItem) []Palet
 	return items
 }
 
+// displayTitle renders a command title in the active UI language.
+func displayTitle(cmd command.Command) string {
+	if cmd.Display != "" {
+		return cmd.Display
+	}
+	return i18n.T(cmd.Title)
+}
+
 func (p *SelectDialogWidget) filterCommands(query string) {
 	p.Items = nil
 	if query == "" {
 		for _, cmd := range p.Commands {
 			p.Items = append(p.Items, PaletteItem{
-				Label:  cmd.Title,
+				Label:  displayTitle(cmd),
 				Detail: cmd.Shortcut,
 				ID:     cmd.ID,
 			})
@@ -581,6 +590,9 @@ func (p *SelectDialogWidget) filterCommands(query string) {
 		var matches []scored
 		for _, cmd := range p.Commands {
 			bestOk, bestScore := fuzzyMatch(query, cmd.Title)
+			if ok, score := fuzzyMatch(query, displayTitle(cmd)); ok && (!bestOk || score > bestScore) {
+				bestOk, bestScore = true, score
+			}
 			for _, kw := range cmd.Keywords {
 				if ok, score := fuzzyMatch(query, kw); ok {
 					penalized := score / 2
@@ -593,7 +605,7 @@ func (p *SelectDialogWidget) filterCommands(query string) {
 			if bestOk {
 				matches = append(matches, scored{
 					item: PaletteItem{
-						Label:  cmd.Title,
+						Label:  displayTitle(cmd),
 						Detail: cmd.Shortcut,
 						ID:     cmd.ID,
 					},

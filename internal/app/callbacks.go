@@ -15,6 +15,7 @@ import (
 	"github.com/eugenioenko/ttt/internal/core/diff"
 	"github.com/eugenioenko/ttt/internal/git"
 	"github.com/eugenioenko/ttt/internal/github"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/ui"
 	"github.com/eugenioenko/ttt/internal/widgets"
 
@@ -612,7 +613,7 @@ func registerWidgetCallbacks(app *App) {
 		idx := i
 		reg.Register(command.Command{
 			ID:    menuBarLabels[idx],
-			Title: "Menu: " + app.MenuBar.Items[idx].Name,
+			Title: i18n.MenuTitle(app.MenuBar.Items[idx].Name),
 			Handler: func() {
 				openMenuBarDropdown(app, idx)
 			},

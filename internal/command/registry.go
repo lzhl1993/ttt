@@ -1,10 +1,16 @@
 package command
 
-import "sort"
+import (
+	"sort"
+
+	"github.com/eugenioenko/ttt/internal/i18n"
+)
 
 type Command struct {
 	ID       string
 	Title    string
+	// Display is Title rendered in the active UI language.
+	Display  string
 	Shortcut string
 	Keywords []string
 	Handler  func()
@@ -53,7 +59,7 @@ func (r *Registry) ClearAllShortcuts() {
 
 func (r *Registry) FindByTitle(title string) (Command, bool) {
 	for _, cmd := range r.commands {
-		if cmd.Title == title {
+		if cmd.Title == title || i18n.T(cmd.Title) == title {
 			return cmd, true
 		}
 	}
@@ -66,6 +72,7 @@ func (r *Registry) List() []Command {
 		if cmd.Hidden {
 			continue
 		}
+		cmd.Display = i18n.T(cmd.Title)
 		cmds = append(cmds, cmd)
 	}
 	sort.Slice(cmds, func(i, j int) bool {

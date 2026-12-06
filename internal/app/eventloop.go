@@ -54,9 +54,9 @@ func RunEventLoop(
 		filePath := app.EditorGroup.ActiveFilePath()
 		cursorCount := app.EditorGroup.MultiCursorCount()
 
-		posText := fmt.Sprintf("Ln %d, Col %d", line+1, col+1)
+		posText := fmt.Sprintf("行 %d, 列 %d", line+1, col+1)
 		if cursorCount > 1 {
-			posText += fmt.Sprintf(" (%d cursors)", cursorCount)
+			posText += fmt.Sprintf(" (%d 个光标)", cursorCount)
 		}
 		app.Status.SetSegment(view.StatusSegment{ID: "position", Side: "right", Priority: 100, Text: posText})
 
@@ -84,9 +84,9 @@ func RunEventLoop(
 			tabSize = app.Settings.Editor.TabSize
 			useTabs = !app.Settings.Editor.InsertSpaces
 		}
-		indentLabel := "Spaces"
+		indentLabel := "空格"
 		if useTabs {
-			indentLabel = "Tab Size"
+			indentLabel = "制表符"
 		}
 		app.Status.SetSegment(view.StatusSegment{ID: "indent", Side: "right", Priority: 200, Text: fmt.Sprintf("%s: %d", indentLabel, tabSize)})
 

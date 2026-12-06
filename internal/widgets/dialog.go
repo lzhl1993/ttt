@@ -1,6 +1,7 @@
 package widgets
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/term"
 	"github.com/gdamore/tcell/v3"
 )
@@ -53,12 +54,13 @@ func (d *DialogWidget) SetContent(w Widget) {
 }
 
 func (d *DialogWidget) Build() {
+	d.Title = i18n.T(d.Title)
 	if len(d.Buttons) > 0 {
 		children := make([]Widget, len(d.Buttons))
 		for i, btn := range d.Buttons {
 			handler := btn.Handler
 			children[i] = NewButtonWidget(ButtonConfig{
-				Label:   btn.Label,
+				Label:   i18n.TBtn(btn.Label),
 				OnClick: handler,
 			})
 		}

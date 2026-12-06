@@ -1,0 +1,58 @@
+NOTICE
+======
+
+ttt-zh is an unofficial Simplified Chinese derivative of ttt
+(https://github.com/eugenioenko/ttt), based on upstream v1.9.0.
+
+Upstream license: MIT
+Copyright (c) 2026 Eugene Yakhnenko
+
+The upstream LICENSE file is kept unmodified in this repository. All original
+code remains under that license. This notice only records the modifications
+made in this derivative, as a courtesy and for provenance.
+
+Not affiliated with, endorsed by, or supported by the upstream author.
+
+
+Modifications in this derivative
+--------------------------------
+
+1. Localization (internal/i18n)
+   - Added a zh-CN string table with exact-match lookup and English fallback.
+   - Translations are applied at UI render chokepoints (menus, context menus,
+     command palette, dialogs, settings view, keybindings window, info dialogs,
+     welcome page, sidebar/panel tabs, status bar, empty states).
+   - Command palette keeps the English title for fuzzy search while displaying
+     the localized title (command.Command.Display).
+   - Added i18n.Message with a few sentence templates for confirm dialogs.
+
+2. Wide-character layout fixes
+   - Replaced rune-count width calculations with internal/textwidth in the
+     menu bar, dialog title, keybindings footer and tree empty text. Without
+     this, CJK text overlapped or was truncated.
+
+3. Bundled themes ported from opencode
+   - 63 theme files under internal/config/themes/oc-*.json.
+   - Colors were extracted from an installed opencode build and converted by
+     scripts/opencode-themes.py.
+   - opencode (https://github.com/sst/opencode) is MIT licensed; the theme
+     palettes remain attributable to that project.
+   - These derivatives intentionally do not set terminal.background, matching
+     upstream's bundled-theme rule (terminal transparency).
+
+4. Build tooling and documentation
+   - build-zh.sh: builds the zh binary with a -zh version suffix.
+   - scripts/opencode-themes.py: regenerates the oc-* themes.
+   - README.ZH.md: Chinese build/usage notes, translated-scope table and the
+     remaining untranslated areas.
+
+
+Upstream sync notes
+-------------------
+
+The Go module path stays github.com/eugenioenko/ttt so upstream commits can be
+cherry-picked without import churn. To rebuild after syncing upstream:
+
+    git fetch --tags && git checkout <new-tag>
+    git cherry-pick <zh commits>
+    ./build-zh.sh

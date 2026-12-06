@@ -1,6 +1,9 @@
-# ttt 简体中文版（个人 fork）
+# ttt 简体中文版（非官方衍生版）
 
-基于上游 ttt v1.9.0（MIT）的本地汉化构建，**不修改原 ttt.exe**。
+上游项目：[eugenioenko/ttt](https://github.com/eugenioenko/ttt)（MIT）。本仓库是 v1.9.0 的简体中文衍生版，
+与上游作者无隶属关系，改动清单见 [NOTICE](NOTICE)。
+
+构建产物与上游**并行安装、互不影响**：中文版可执行文件名为 `ttt-zh`。
 
 ## 使用
 

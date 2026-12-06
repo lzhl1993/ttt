@@ -1,3 +1,9 @@
+> **简体中文衍生版 / Simplified Chinese derivative**
+>
+> This repository is an unofficial fork of [eugenioenko/ttt](https://github.com/eugenioenko/ttt) at v1.9.0
+> with a Simplified Chinese UI, CJK width fixes and 63 themes ported from [opencode](https://github.com/sst/opencode).
+> Upstream documentation below. Build/usage notes in Chinese: [README.ZH.md](README.ZH.md). See [NOTICE](NOTICE).
+
 # TTT Editor: Terminal Text Tool
 
 The IDE that lives in your terminal. A TUI that feels like GUI. A real alternative to VS Code, Zed, and Sublime that happens to run in your terminal. Single Go binary, zero config.

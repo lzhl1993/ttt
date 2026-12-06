@@ -238,7 +238,7 @@ func (v *welcomeView) sectionHeading(i, top, end int) string {
 	if from == start && to == stop {
 		return i18n.T(v.items[start].section)
 	}
-	return fmt.Sprintf("%s  第 %d–%d 项，共 %d 项", i18n.T(v.items[start].section), from-start+1, to-start, stop-start)
+	return fmt.Sprintf(i18n.T("%s  %d–%d of %d"), i18n.T(v.items[start].section), from-start+1, to-start, stop-start)
 }
 
 func (v *welcomeView) renderRow(surface widgets.Surface, y int, item welcomeItem, selected bool) {

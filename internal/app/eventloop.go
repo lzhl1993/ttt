@@ -3,6 +3,7 @@ package app
 import (
 	"fmt"
 	"github.com/eugenioenko/ttt/internal/highlight"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"log/slog"
 	"time"
 
@@ -54,9 +55,9 @@ func RunEventLoop(
 		filePath := app.EditorGroup.ActiveFilePath()
 		cursorCount := app.EditorGroup.MultiCursorCount()
 
-		posText := fmt.Sprintf("行 %d, 列 %d", line+1, col+1)
+		posText := fmt.Sprintf(i18n.T("Ln %d, Col %d"), line+1, col+1)
 		if cursorCount > 1 {
-			posText += fmt.Sprintf(" (%d 个光标)", cursorCount)
+			posText += fmt.Sprintf(i18n.T(" (%d cursors)"), cursorCount)
 		}
 		app.Status.SetSegment(view.StatusSegment{ID: "position", Side: "right", Priority: 100, Text: posText})
 
@@ -84,9 +85,9 @@ func RunEventLoop(
 			tabSize = app.Settings.Editor.TabSize
 			useTabs = !app.Settings.Editor.InsertSpaces
 		}
-		indentLabel := "空格"
+		indentLabel := i18n.T("Spaces")
 		if useTabs {
-			indentLabel = "制表符"
+			indentLabel = i18n.T("Tab Size")
 		}
 		app.Status.SetSegment(view.StatusSegment{ID: "indent", Side: "right", Priority: 200, Text: fmt.Sprintf("%s: %d", indentLabel, tabSize)})
 

@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 
 	"github.com/eugenioenko/ttt/internal/core/clipboard"
@@ -35,7 +36,7 @@ type OutputWidget struct {
 func NewOutputWidget() *OutputWidget {
 	o := &OutputWidget{autoScroll: true}
 	o.tree = widgets.NewListWidgetFromConfig(widgets.ListConfig{
-		EmptyText: "No output",
+		EmptyText: i18n.T("No output"),
 		RenderItem: func(surface widgets.Surface, node *widgets.TreeNode, idx, y, w int, selected bool) {
 			o.renderItem(surface, idx, y, w, selected)
 		},

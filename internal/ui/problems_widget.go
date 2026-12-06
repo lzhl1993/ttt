@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 	"path/filepath"
 
@@ -27,7 +28,7 @@ type ProblemsWidget struct {
 func NewProblemsWidget() *ProblemsWidget {
 	p := &ProblemsWidget{}
 	p.tree = widgets.NewListWidgetFromConfig(widgets.ListConfig{
-		EmptyText: "No problems detected",
+		EmptyText: i18n.T("No problems detected"),
 		RenderItem: func(surface widgets.Surface, node *widgets.TreeNode, idx, y, w int, selected bool) {
 			p.renderLine(surface, idx, y, w, selected)
 		},

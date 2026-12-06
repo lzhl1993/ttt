@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"bufio"
 	"context"
 	"encoding/json"
@@ -96,13 +97,13 @@ type searchItem struct {
 func NewSearchWidget() *SearchWidget {
 	s := &SearchWidget{}
 	s.Input = NewInputWidget()
-	s.Input.Placeholder = "Search"
+	s.Input.Placeholder = i18n.T("Search")
 	s.Include = NewInputWidget()
-	s.Include.Placeholder = "files to include"
+	s.Include.Placeholder = i18n.T("files to include")
 	s.Exclude = NewInputWidget()
-	s.Exclude.Placeholder = "files to exclude"
+	s.Exclude.Placeholder = i18n.T("files to exclude")
 	s.ReplaceInput = NewInputWidget()
-	s.ReplaceInput.Placeholder = "Replace"
+	s.ReplaceInput.Placeholder = i18n.T("Replace")
 	s.Input.OnChange = func(text string) {
 		if text == "" {
 			s.runSearchSync()
@@ -549,7 +550,7 @@ func (s *SearchWidget) Render(surface Surface) {
 	}
 
 	if s.Input.Text != "" && len(s.FlatList) == 0 && !s.Searching && !s.debouncing {
-		msg := "No results"
+		msg := i18n.T("No results")
 		for i, ch := range msg {
 			if i < w {
 				surface.SetCell(i, startY, term.Cell{Ch: ch, Style: term.StyleMuted})

@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"maps"
 	"strconv"
 	"strings"
@@ -347,7 +348,7 @@ func (a *App) ShowSettings() {
 	// Reopening while the tab is already open must not discard pending edits.
 	if v := a.settingsView; v != nil {
 		if !a.EditorGroup.SwitchToTabByPath(settingsTabID) {
-			a.EditorGroup.OpenPluginTab(settingsTabID, "Settings", v.adapter)
+			a.EditorGroup.OpenPluginTab(settingsTabID, i18n.T("Settings"), v.adapter)
 		}
 		a.FocusEditor()
 		v.adapter.SetFocused(true)
@@ -360,7 +361,7 @@ func (a *App) ShowSettings() {
 	tabItems := make([]widgets.TabItem, 0, len(v.categories))
 	panes := make([]widgets.Widget, 0, len(v.categories))
 	for _, cat := range v.categories {
-		tabItems = append(tabItems, widgets.TabItem{ID: cat.Title, Label: cat.Title})
+		tabItems = append(tabItems, widgets.TabItem{ID: cat.Title, Label: i18n.T(cat.Title)})
 		panes = append(panes, v.buildPane(cat))
 	}
 	tabs := widgets.NewTabsWidget(widgets.TabsConfig{Items: tabItems, Align: "left"})
@@ -368,8 +369,8 @@ func (a *App) ShowSettings() {
 	tabbed.Fill = true
 
 	v.status = widgets.NewLabelWidget(widgets.LabelConfig{Style: term.StyleMuted})
-	cancelBtn := widgets.NewButtonWidget(widgets.ButtonConfig{Label: "Cancel", OnClick: v.cancel})
-	applyBtn := widgets.NewButtonWidget(widgets.ButtonConfig{Label: "Apply", OnClick: v.apply})
+	cancelBtn := widgets.NewButtonWidget(widgets.ButtonConfig{Label: i18n.T("Cancel"), OnClick: v.cancel})
+	applyBtn := widgets.NewButtonWidget(widgets.ButtonConfig{Label: i18n.T("Apply"), OnClick: v.apply})
 	buttons := widgets.NewHStackWidget(v.status, cancelBtn, applyBtn)
 	buttons.Gap = 1
 	buttons.FixedHeight = 1
@@ -386,7 +387,7 @@ func (a *App) ShowSettings() {
 	v.adapter = ui.NewWidgetAdapter(root)
 	v.adapter.EnableScrollIntoView()
 
-	a.EditorGroup.OpenPluginTab(settingsTabID, "Settings", v.adapter)
+	a.EditorGroup.OpenPluginTab(settingsTabID, i18n.T("Settings"), v.adapter)
 	a.FocusEditor()
 	v.adapter.SetFocused(true)
 }
@@ -422,6 +423,7 @@ func (v *settingsView) buildPane(cat settingsCategory) widgets.Widget {
 
 // sectionHeading draws a muted title followed by a rule to the pane's edge.
 func sectionHeading(title string) widgets.Widget {
+	title = i18n.T(title)
 	name := widgets.NewLabelWidget(widgets.LabelConfig{Text: title, Style: term.StyleMuted})
 	name.FixedWidth = textwidth.String(title)
 	row := widgets.NewHStackWidget(name, widgets.NewDividerWidget(widgets.DividerConfig{}))
@@ -434,9 +436,9 @@ func sectionHeading(title string) widgets.Widget {
 // One row per setting: label in a fixed left column, control on the right.
 // Each control keeps its native shape, so its type is readable at a glance.
 func (v *settingsView) buildRow(category string, f settingField) *widgets.HStackWidget {
-	label := f.Label
+	label := i18n.T(f.Label)
 	if f.Restart {
-		label += " (restart)"
+		label += i18n.T(" (restart)")
 	}
 	name := widgets.NewLabelWidget(widgets.LabelConfig{Text: label})
 	name.FixedWidth = settingsLabelCols
@@ -466,8 +468,12 @@ func (v *settingsView) boolControl(f settingField) widgets.Widget {
 
 func (v *settingsView) enumControl(f settingField) widgets.Widget {
 	var sel *widgets.SelectWidget
+	items := f.Options()
+	for i := range items {
+		items[i].Label = i18n.T(items[i].Label)
+	}
 	sel = widgets.NewSelectWidget(widgets.SelectConfig{
-		Items:       f.Options(),
+		Items:       items,
 		Collapsible: true,
 		OnOpen:      func() { v.closeSelectsExcept(sel) },
 		OnSelect: func(id string) {
@@ -524,13 +530,13 @@ func (v *settingsView) apply() {
 		}
 	}
 	if len(bad) > 0 {
-		v.setStatus("Invalid value for " + strings.Join(bad, ", "))
+		v.setStatus(i18n.T("Invalid value for ") + strings.Join(bad, ", "))
 		return
 	}
 	v.commitTo(v.app.Settings)
 	v.app.SaveAndApplySettings()
 	v.working = *v.app.Settings
-	v.setStatus("Settings applied")
+	v.setStatus(i18n.T("Settings applied"))
 }
 
 // Dropping the working copy is what discards unapplied edits, so it does not

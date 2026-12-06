@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -1022,7 +1023,7 @@ func (a *App) ShowPluginRowMenu(name string, enabled bool, x, y int) {
 
 func (a *App) PluginRefreshRegistry() {
 	if a.PluginsPanel != nil {
-		a.PluginsPanel.SearchTree.Config.EmptyText = "Loading plugins..."
+		a.PluginsPanel.SearchTree.Config.EmptyText = i18n.T("Loading plugins...")
 		a.PluginsPanel.SearchTree.SetItems(nil)
 	}
 	go func() {

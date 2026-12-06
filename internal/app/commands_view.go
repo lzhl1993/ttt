@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/command"
 	"github.com/eugenioenko/ttt/internal/config"
 	"github.com/eugenioenko/ttt/internal/ui"
@@ -474,7 +475,7 @@ func registerViewCommands(app *App) {
 		ID: "about", Title: "About TTT Editor",
 		Keywords: []string{"help", "version", "info"},
 		Handler: func() {
-			app.ShowInfoDialogEx("About TTT Editor", []widgets.KeyValueEntry{
+			app.ShowInfoDialogEx(i18n.T("About TTT Editor"), []widgets.KeyValueEntry{
 				{Key: "Version", Value: app.Version},
 				{Key: "Website", Value: "https://tttedit.dev"},
 				{Key: "GitHub", Value: "https://github.com/eugenioenko/ttt"},

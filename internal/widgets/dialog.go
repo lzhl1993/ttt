@@ -1,6 +1,7 @@
 package widgets
 
 import (
+	"github.com/eugenioenko/ttt/internal/textwidth"
 	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/term"
 	"github.com/gdamore/tcell/v3"
@@ -138,11 +139,15 @@ func (d *DialogWidget) Render(surface Surface) {
 	if d.Title != "" {
 		tx := innerX + 1
 		for _, ch := range d.Title {
-			if tx >= innerX+innerW-1 {
+			cw := textwidth.Rune(ch)
+			if cw < 1 {
+				cw = 1
+			}
+			if tx+cw > innerX+innerW-1 {
 				break
 			}
 			surface.SetCell(tx, y, term.Cell{Ch: ch, Style: term.StylePaletteItem, Bold: true})
-			tx++
+			tx += cw
 		}
 		y += titleH
 	}

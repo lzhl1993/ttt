@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"context"
 	"fmt"
 	"github.com/eugenioenko/ttt/internal/icons"
@@ -190,7 +191,7 @@ func NewChangesPanel(dirs ...string) *ChangesPanel {
 	}
 
 	cp.Input = widgets.NewInputWidget(widgets.InputConfig{
-		Placeholder: "Message",
+		Placeholder: i18n.T("Message"),
 		Bordered:    false,
 		OnSubmit: func(text string) {
 			cp.commitFocusedGroup()
@@ -199,7 +200,7 @@ func NewChangesPanel(dirs ...string) *ChangesPanel {
 
 	cp.Tree = widgets.NewTreeWidget(widgets.TreeConfig{
 		Indent:             1,
-		EmptyText:          "No changes",
+		EmptyText:          i18n.T("No changes"),
 		TruncateLeft:       true,
 		ActivateExpandable: true,
 		OnCommand: func(cmd string, node *widgets.TreeNode) {

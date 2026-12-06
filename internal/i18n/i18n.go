@@ -5,7 +5,10 @@
 // messages) passes through untouched.
 package i18n
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
 // Lang is the active language. Only "zh-CN" ships translations for now.
 var Lang = "zh-CN"
@@ -37,6 +40,40 @@ func TBtn(s string) string {
 		return "&" + T(rest)
 	}
 	return T(s)
+}
+
+// Message translates a dialog body. Bodies are often assembled with dynamic
+// parts (file names, buffer names), so besides exact lookups a few known
+// sentence templates are recognized.
+func Message(s string) string {
+	if !Enabled() {
+		return s
+	}
+	if v, ok := zhCN[s]; ok {
+		return v
+	}
+	type rule struct{ prefix, suffix, format string }
+	rules := []rule{
+		{"Save changes to ", "?", "是否保存对 %s 的更改？"},
+		{"Delete ", "?", "确定删除 %s 吗？"},
+		{"Discard unsaved changes to ", "?", "放弃对 %s 的未保存更改？"},
+		{"Remove plugin \"", "\"?", "要移除插件 \"%s\" 吗？"},
+		{"", " already exists. Replace it?", "%s 已存在，要替换吗？"},
+		{"", " is read-only. Overwrite anyway?", "%s 为只读文件，仍要覆盖吗？"},
+		{"", " was modified on disk. Overwrite with your version?", "%s 已在磁盘上被修改，要用你的版本覆盖吗？"},
+	}
+	for _, r := range rules {
+		if r.prefix != "" && r.suffix != "" {
+			if len(s) > len(r.prefix)+len(r.suffix) && strings.HasPrefix(s, r.prefix) && strings.HasSuffix(s, r.suffix) {
+				return fmt.Sprintf(r.format, s[len(r.prefix):len(s)-len(r.suffix)])
+			}
+			continue
+		}
+		if r.suffix != "" && strings.HasSuffix(s, r.suffix) && len(s) > len(r.suffix) {
+			return fmt.Sprintf(r.format, s[:len(s)-len(r.suffix)])
+		}
+	}
+	return s
 }
 
 // MenuTitle builds the palette title for a menu-bar dropdown.
@@ -334,6 +371,59 @@ var zhCN = map[string]string{	// ---- menu bar ----
 	"Are you sure?": "确定吗？",
 	"OK": "确定", "Yes": "是", "No": "否",
 
+	// ---- settings view ----
+	"(restart)": "(需重启)", " (restart)": "（需重启）",
+	"Startup": "启动", "Plugins": "插件", "Debugging": "调试",
+	"Behavior": "行为", "Display": "显示", "Files": "文件", "Look": "外观",
+	"Window": "窗口", "On quit": "退出时", "On save": "保存时",
+	"Completion": "补全", "Search": "查找", "Source Control": "源代码管理",
+	"Markdown": "Markdown", "Code": "代码",
+	"Settings applied": "设置已应用",
+	"No settings editor open": "未打开设置编辑器",
+	"Invalid value for ": "以下取值无效：",
+	"Clear": "清除", "Reset": "重置",
+	"Search shortcuts or commands...": "搜索快捷键或命令…",
+	"Press key...": "请按键…",
+	"Press key combination, Enter to confirm": "按下组合键，回车确认",
+
+	// ---- info dialogs ----
+	"Version": "版本", "Website": "网站", "GitHub": "GitHub",
+	"Handles:": "处理范围：",
+
+	// ---- welcome page ----
+	"Welcome": "欢迎", "Favorites": "收藏", "Recent": "最近",
+	"No favorites": "暂无收藏",
+	"Right-click a folder in the Explorer to add it to favorites": "在资源管理器中右键文件夹可添加到收藏",
+	"↑↓ select   enter open": "↑↓ 选择   enter 打开",
+	"↑↓ select   enter open   c copy path": "↑↓ 选择   enter 打开   c 复制路径",
+	"Featured": "精选", "Installed": "已安装",
+	"Open Workspace…": "打开工作区…",
+	"Double-click": "双击", "Enter / Space": "回车 / 空格", "Space": "空格",
+	"Shift+Enter": "Shift+回车", "Menu*": "菜单*",
+	"Open context menu": "打开右键菜单",
+	"Open context menu (terminal-dependent)": "打开右键菜单（取决于终端）",
+	"Open file in preview": "在预览中打开文件",
+	"Open file or toggle folder": "打开文件或展开/折叠文件夹",
+	"Open file permanently": "永久打开文件",
+	"Open the plugin actions menu (enable/disable, update, uninstall)": "打开插件操作菜单（启用/禁用、更新、卸载）",
+
+	"No output": "无输出", "No places": "无位置", "No problems detected": "未检测到问题",
+	"No subdirectories": "无子目录", "Search plugins": "搜索插件",
+	"Loading plugins...": "正在加载插件…", "Loading current changes…": "正在加载当前更改…",
+	"Folder path": "文件夹路径", "Message": "提交信息", "No plugins installed": "未安装任何插件",
+	"Replace All": "全部替换",
+	"Other tabs have unsaved changes.": "其他标签页有未保存的更改。",
+	"You have unsaved changes.": "你有未保存的更改。",
+	"Press Ctrl+Q to force quit.": "按 Ctrl+Q 强制退出。",
+	"No plugins installed.": "未安装任何插件。",
+	"No plugins loaded.": "未加载任何插件。",
+ "Name": "名称",
+	"No changes": "无更改", "No symbols": "无符号", "No results": "无结果",
+	"files to include": "包含的文件", "files to exclude": "排除的文件",
+	"Abort": "中止", "Close Saved": "关闭已保存", "Discard All": "全部放弃",
+	"Stage All": "全部暂存", "Unstage All": "全部取消暂存",
+	"Staged": "已暂存", "Untracked": "未跟踪",
+
 	// ---- secondary families ----
 	"All": "全部", "Aa": "Aa", ".*": ".*", "⟳All": "⟳全部",
 	"Integrated terminal": "集成终端", "Keybinding chords": "快捷键组合",
@@ -345,6 +435,7 @@ var zhCN = map[string]string{	// ---- menu bar ----
 	"Changes: Keyboard Shortcuts": "更改：键盘快捷键",
 	"Explorer: Keyboard Shortcuts": "资源管理器：键盘快捷键",
 	"Search: Keyboard Shortcuts": "查找：键盘快捷键",
+	"Git: Pull": "Git：拉取", "Git: Push": "Git：推送", "Git: Sync": "Git：同步",
 	"Git: New Branch": "Git：新建分支",
 	"Git: Open Current Changes": "Git：打开当前更改",
 	"LSP: Show Server Log": "LSP：显示服务器日志",

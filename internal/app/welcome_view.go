@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 
 	"github.com/eugenioenko/ttt/internal/term"
@@ -115,7 +116,7 @@ func (v *welcomeView) Render(surface widgets.Surface) {
 	if v.note != "" {
 		sections++
 	}
-	hint := welcomeHint
+	hint := i18n.T(welcomeHint)
 	for _, item := range v.items {
 		if item.section != "" {
 			sections++
@@ -124,7 +125,7 @@ func (v *welcomeView) Render(surface widgets.Surface) {
 			tight++
 		}
 		if item.copy != nil {
-			hint = welcomeCopyHint
+			hint = i18n.T(welcomeCopyHint)
 		}
 	}
 	secStart := len(v.items)
@@ -235,9 +236,9 @@ func (v *welcomeView) sectionHeading(i, top, end int) string {
 	}
 	from, to := max(start, top), min(stop, end)
 	if from == start && to == stop {
-		return v.items[start].section
+		return i18n.T(v.items[start].section)
 	}
-	return fmt.Sprintf("%s  %d–%d of %d", v.items[start].section, from-start+1, to-start, stop-start)
+	return fmt.Sprintf("%s  第 %d–%d 项，共 %d 项", i18n.T(v.items[start].section), from-start+1, to-start, stop-start)
 }
 
 func (v *welcomeView) renderRow(surface widgets.Surface, y int, item welcomeItem, selected bool) {

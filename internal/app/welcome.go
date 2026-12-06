@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"os"
 	"path/filepath"
 	"slices"
@@ -38,7 +39,7 @@ func (a *App) welcomeItems() []welcomeItem {
 		if cmd, ok := a.Reg.Get(c.commandID); ok {
 			shortcut = cmd.Shortcut
 		}
-		items = append(items, welcomeItem{label: c.label, detail: shortcut, run: func() { a.Reg.Execute(c.commandID) }})
+		items = append(items, welcomeItem{label: i18n.T(c.label), detail: shortcut, run: func() { a.Reg.Execute(c.commandID) }})
 	}
 	for _, fav := range a.Settings.Welcome.Favorites {
 		abs, err := filepath.Abs(workspace.ExpandPath(fav))
@@ -99,7 +100,7 @@ func (a *App) ShowWelcome() {
 	a.refreshWelcome()
 	adapter := ui.NewWidgetAdapter(view)
 	onlyBlankUntitled := a.editorIsBlank()
-	a.EditorGroup.OpenPluginTab(welcomeTabID, "Welcome", adapter)
+	a.EditorGroup.OpenPluginTab(welcomeTabID, i18n.T("Welcome"), adapter)
 	if onlyBlankUntitled {
 		a.EditorGroup.CloseOtherTabs()
 	}
@@ -115,7 +116,7 @@ func (a *App) refreshWelcome() {
 		return
 	}
 	v.items = a.welcomeItems()
-	v.note = welcomeFavoritesHint
+	v.note = i18n.T(welcomeFavoritesHint)
 	for _, item := range v.items {
 		if item.section == "Favorites" {
 			v.note = ""

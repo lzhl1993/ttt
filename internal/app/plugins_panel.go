@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"strings"
 
 	"github.com/eugenioenko/ttt/internal/icons"
@@ -37,7 +38,7 @@ func NewPluginsPanel(mgr *plugin.Manager) *PluginsPanel {
 	}
 
 	pp.SearchInput = widgets.NewInputWidget(widgets.InputConfig{
-		Placeholder: "Search plugins",
+		Placeholder: i18n.T("Search plugins"),
 		OnChange: func(text string) {
 			pp.searchQuery = strings.TrimSpace(text)
 			pp.refreshAvailable()
@@ -45,7 +46,7 @@ func NewPluginsPanel(mgr *plugin.Manager) *PluginsPanel {
 	})
 
 	pp.SearchTree = widgets.NewTreeWidget(widgets.TreeConfig{
-		EmptyText: "Loading plugins...",
+		EmptyText: i18n.T("Loading plugins..."),
 		Indent:    1,
 		OnCommand: func(cmd string, node *widgets.TreeNode) {
 			if cmd == "activate" {
@@ -63,7 +64,7 @@ func NewPluginsPanel(mgr *plugin.Manager) *PluginsPanel {
 	pp.FeaturedTree = widgets.NewTreeWidget(pp.SearchTree.Config)
 
 	pp.InstalledTree = widgets.NewTreeWidget(widgets.TreeConfig{
-		EmptyText: "No plugins installed",
+		EmptyText: i18n.T("No plugins installed"),
 		Indent:    1,
 		NodeMenu:  []widgets.MenuEntry{{Label: "Actions"}},
 		MenuIcon:  string(icons.Rune(icons.More)),
@@ -90,7 +91,7 @@ func NewPluginsPanel(mgr *plugin.Manager) *PluginsPanel {
 	})
 
 	titleLabel := widgets.NewLabelWidget(widgets.LabelConfig{
-		Text:  "Installed",
+		Text:  i18n.T("Installed"),
 		Style: term.StyleHoverBold,
 	})
 
@@ -103,7 +104,7 @@ func NewPluginsPanel(mgr *plugin.Manager) *PluginsPanel {
 
 	divSearch := widgets.NewDividerWidget(widgets.DividerConfig{})
 	divInstalled := widgets.NewDividerWidget(widgets.DividerConfig{})
-	featuredHeading := widgets.NewLabelWidget(widgets.LabelConfig{Text: "Featured", Style: term.StyleHoverBold})
+	featuredHeading := widgets.NewLabelWidget(widgets.LabelConfig{Text: i18n.T("Featured"), Style: term.StyleHoverBold})
 	featuredHeading.Box.PaddingLeft = 1
 
 	vstack := widgets.NewVStackWidget(

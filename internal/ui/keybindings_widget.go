@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"github.com/eugenioenko/ttt/internal/textwidth"
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 	"sort"
 	"strings"
@@ -54,9 +56,13 @@ func NewKeybindingsWidget(commands []command.Command) *KeybindingsWidget {
 	w := &KeybindingsWidget{focusedAction: -1}
 	w.allItems = make([]keybindingEntry, len(commands))
 	for i, cmd := range commands {
+		title := cmd.Display
+		if title == "" {
+			title = i18n.T(cmd.Title)
+		}
 		w.allItems[i] = keybindingEntry{
 			CmdID:    cmd.ID,
-			Title:    cmd.Title,
+			Title:    title,
 			Keywords: cmd.Keywords,
 		}
 	}
@@ -64,7 +70,7 @@ func NewKeybindingsWidget(commands []command.Command) *KeybindingsWidget {
 		return w.allItems[i].Title < w.allItems[j].Title
 	})
 	w.input = NewInputWidget()
-	w.input.Placeholder = "Search shortcuts or commands..."
+	w.input.Placeholder = i18n.T("Search shortcuts or commands...")
 	w.input.OnChange = func(text string) {
 		w.filter()
 	}
@@ -169,7 +175,7 @@ func (w *KeybindingsWidget) Render(surface Surface) {
 		surface.DrawText(boxX+2, y, item.Title, contentRight-1, style)
 
 		if isSelected && w.recording {
-			label := "Press key..."
+			label := i18n.T("Press key...")
 			if w.recordCombo != "" {
 				label = w.recordCombo + " ..."
 			}
@@ -196,7 +202,7 @@ func (w *KeybindingsWidget) Render(surface Surface) {
 	surface.ClearRect(boxX+1, footerY, boxW-2, 1, term.StyleDefault)
 	ox, oy := surface.Origin()
 	if w.recording {
-		hint := "Press key combination, Enter to confirm"
+		hint := i18n.T("Press key combination, Enter to confirm")
 		surface.DrawText(boxX+2, footerY, hint, boxX+boxW-2, term.StyleMuted)
 	} else {
 		w.renderFooterActions(surface, footerY, ox, oy)
@@ -241,25 +247,24 @@ func (w *KeybindingsWidget) renderFooterActions(surface Surface, y, ox, oy int) 
 	}
 
 	allBtns := []footerBtn{
-		{"Cancel", &w.btnClose},
-		{"Edit", &w.btnEdit},
-		{"Reset", &w.btnReset},
-		{"Clear", &w.btnClear},
-		{"Help", &w.btnHelp},
+		{i18n.T("Cancel"), &w.btnClose},
+		{i18n.T("Edit"), &w.btnEdit},
+		{i18n.T("Reset"), &w.btnReset},
+		{i18n.T("Clear"), &w.btnClear},
+		{i18n.T("Help"), &w.btnHelp},
 	}
 
 	// Cancel on the left
 	x := w.boxX + 2
 	btn := allBtns[0]
-	labelRunes := []rune(btn.label)
-	*btn.hit = HitRegion{X: ox + x, Y: oy + y, W: len(labelRunes)}
+	*btn.hit = HitRegion{X: ox + x, Y: oy + y, W: textwidth.String(btn.label)}
 	style := term.StyleDefault
 	if w.focusedAction == 0 {
 		style = term.StylePaletteSelected
 	}
-	for _, ch := range labelRunes {
+	for _, ch := range btn.label {
 		surface.SetCell(x, y, term.Cell{Ch: ch, Style: style})
-		x++
+		x += textwidth.Rune(ch)
 	}
 
 	// Right-aligned actions
@@ -269,7 +274,7 @@ func (w *KeybindingsWidget) renderFooterActions(surface Surface, y, ox, oy int) 
 		if i > 0 {
 			totalW++
 		}
-		totalW += len([]rune(btn.label))
+		totalW += textwidth.String(btn.label)
 	}
 	x = w.boxX + w.boxW - 2 - totalW
 	for i, btn := range rightBtns {
@@ -277,15 +282,14 @@ func (w *KeybindingsWidget) renderFooterActions(surface Surface, y, ox, oy int) 
 			surface.SetCell(x, y, term.Cell{Ch: ' ', Style: term.StyleDefault})
 			x++
 		}
-		labelRunes := []rune(btn.label)
-		*btn.hit = HitRegion{X: ox + x, Y: oy + y, W: len(labelRunes)}
+		*btn.hit = HitRegion{X: ox + x, Y: oy + y, W: textwidth.String(btn.label)}
 		style := term.StyleDefault
 		if w.focusedAction == i+1 {
 			style = term.StylePaletteSelected
 		}
-		for _, ch := range labelRunes {
+		for _, ch := range btn.label {
 			surface.SetCell(x, y, term.Cell{Ch: ch, Style: style})
-			x++
+			x += textwidth.Rune(ch)
 		}
 	}
 }

@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 	"path/filepath"
 	"strconv"
@@ -36,7 +37,7 @@ func NewSymbolsPanel() *SymbolsPanel {
 	// (leaves render no chevron, so indent 2 would align them with it).
 	sp.Tree = widgets.NewTreeWidget(widgets.TreeConfig{
 		Indent:    3,
-		EmptyText: "No symbols",
+		EmptyText: i18n.T("No symbols"),
 		OnSelect: func(node *widgets.TreeNode) {
 			sp.notify(node, sp.OnReveal)
 		},
@@ -51,7 +52,7 @@ func NewSymbolsPanel() *SymbolsPanel {
 }
 
 func (sp *SymbolsPanel) SetSymbols(symbols []lsp.DocumentSymbol) {
-	sp.Tree.Config.EmptyText = "No symbols"
+	sp.Tree.Config.EmptyText = i18n.T("No symbols")
 	sp.kinds = make(map[string]lsp.SymbolKind)
 	sp.Tree.SetItems(symbolNodes(sp.icons, symbols, sp.kinds))
 }
@@ -81,7 +82,7 @@ func (sp *SymbolsPanel) SetStatus(msg string) {
 }
 
 func (sp *SymbolsPanel) Clear() {
-	sp.SetStatus("No symbols")
+	sp.SetStatus(i18n.T("No symbols"))
 }
 
 func (sp *SymbolsPanel) notify(node *widgets.TreeNode, cb func(line, col int)) {

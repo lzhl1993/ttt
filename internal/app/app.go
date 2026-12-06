@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 	"github.com/eugenioenko/ttt/internal/highlight"
 	"log/slog"
@@ -1032,7 +1033,7 @@ func (a *App) ShowInputDialogEx(title, placeholder, initial, confirmLabel string
 		}
 	}
 	input := widgets.NewInputWidget(widgets.InputConfig{
-		Placeholder: placeholder,
+		Placeholder: i18n.T(placeholder),
 		OnSubmit:    submit,
 	})
 	input.SetText(initial)
@@ -1084,7 +1085,7 @@ func (a *App) ShowConfirmDialog(message string, buttons []string, callbacks []fu
 }
 
 func (a *App) ShowConfirmDialogEx(title, message string, buttons []string, callbacks []func()) *widgets.DialogWidget {
-	content := widgets.NewParagraphWidget(message)
+	content := widgets.NewParagraphWidget(i18n.Message(message))
 
 	dialog := widgets.NewDialogWidget(50)
 	dialog.Borders = *a.Borders

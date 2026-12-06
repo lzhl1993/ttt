@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 	"github.com/eugenioenko/ttt/internal/icons"
 	"strconv"
@@ -236,7 +237,7 @@ func NewCurrentChangesWidget(dir string, syntaxHighlight bool) *CommitDetailWidg
 		markdownMaxWidth: 80,
 		Loading:          true,
 		Header:           "Current changes",
-		LoadingText:      "Loading current changes…",
+		LoadingText:      i18n.T("Loading current changes…"),
 		CurrentChanges:   true,
 		SyntaxHighlight:  syntaxHighlight,
 		signs:            false,

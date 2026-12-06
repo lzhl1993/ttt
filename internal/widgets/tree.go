@@ -339,11 +339,15 @@ func (t *TreeWidget) Render(surface Surface) {
 	if len(t.flatList) == 0 && t.Config.EmptyText != "" {
 		x := 1
 		for _, ch := range t.Config.EmptyText {
-			if x >= w {
+			cw := textwidth.Rune(ch)
+			if cw < 1 {
+				cw = 1
+			}
+			if x+cw > w {
 				break
 			}
 			surface.SetCell(x, 0, term.Cell{Ch: ch, Style: term.StyleDefault})
-			x++
+			x += cw
 		}
 	}
 

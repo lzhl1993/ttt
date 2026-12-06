@@ -25,13 +25,22 @@
 | 侧边栏/底部面板标签（资源管理器、查找、更改、终端…） | ✅ |
 | 状态栏（行/列、空格/制表符、光标数） | ✅ |
 | 快捷键帮助对话框标题 | ✅ |
+| 设置标签页（6 个分类 + 全部字段/分区/枚举选项/按钮） | ✅ |
+| 快捷键窗口（列表、底部按钮、搜索占位符、按键提示） | ✅ |
+| 关于对话框（标题、版本/网站/GitHub 行） | ✅ |
+| 欢迎页（命令、收藏/最近分区、"第 N–M 项，共 K 项"、底部提示） | ✅ |
+| 确认对话框正文（保存/删除/覆盖/放弃等模板句） | ✅ |
+| 侧边栏空态（无更改、无符号、无结果、无输出、无问题） | ✅ |
+| 搜索面板占位符（查找/替换/包含/排除） | ✅ |
+| 插件面板（精选/已安装/搜索插件/加载中） | ✅ |
 
-## 未汉化（有意留白，属 A2 范围）
+## 未汉化（有意留白）
 
-- 对话框正文长句、欢迎页文案
-- 设置对话框内的大段说明文字
-- LSP / Git / 插件返回的动态消息与错误
-- 文件类型名、语言标签
+- LSP / Git / 插件返回的动态消息与错误正文（来自外部工具，如 `err.Error()`）
+- 集成终端里的 shell 输出与提示符
+- 主题名、语言/文件类型名、快捷键名称
+- diff 状态提示里的工具原文（如 `xxx has merge conflicts; diff closed`）
+- 第三方插件注册的命令标题（插件自己带的英文）
 
 ## 原理
 
@@ -43,7 +52,13 @@
   - `command/registry.go`（新增 `Display` 字段，保留英文 `Title` 用于搜索）
   - `app/widgets.go`（菜单栏、面板标签）
   - `app/eventloop.go`（状态栏）
-  - `ui/menubar_widget.go`（改用 `textwidth` 计算宽度，修复中文双宽字符重叠）
+  - `app/settings_view.go`（设置页字段/分区/枚举/状态）
+  - `ui/keybindings_widget.go`（快捷键窗口）
+  - `widgets/keyvaluelist.go`（关于框、帮助表）
+  - `app/welcome.go` + `ui/welcome_view.go`（欢迎页）
+  - `widgets/tree.go`（空态文本）
+  - `ui/menubar_widget.go`、`widgets/dialog.go`、`ui/keybindings_widget.go`、`widgets/tree.go`
+    改用 `textwidth` 计算宽度，修复中文双宽字符重叠/截断
 
 ## 重新构建
 

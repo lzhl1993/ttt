@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"os"
 	"path/filepath"
 	"sort"
@@ -59,7 +60,7 @@ func (a *App) ShowFolderPicker(title, confirmLabel, initial string, onPick func(
 	}
 
 	fp.input = widgets.NewInputWidget(widgets.InputConfig{
-		Placeholder: "Folder path",
+		Placeholder: i18n.T("Folder path"),
 		OnSubmit:    submit,
 		OnChange:    func(text string) { fp.syncFromInput(text) },
 	})
@@ -68,7 +69,7 @@ func (a *App) ShowFolderPicker(title, confirmLabel, initial string, onPick func(
 	// moves, so arrowing down a list would walk into each directory it passed over
 	// and rebuild the listing under the cursor.
 	fp.places = widgets.NewListWidgetFromConfig(widgets.ListConfig{
-		EmptyText: "No places",
+		EmptyText: i18n.T("No places"),
 		OnCommand: func(command string, node *widgets.TreeNode) {
 			if command == "activate" {
 				fp.enter(node.ID)
@@ -78,7 +79,7 @@ func (a *App) ShowFolderPicker(title, confirmLabel, initial string, onPick func(
 	fp.places.SetItems(placeNodes(workspace.Places()))
 
 	fp.list = widgets.NewListWidgetFromConfig(widgets.ListConfig{
-		EmptyText: "No subdirectories",
+		EmptyText: i18n.T("No subdirectories"),
 		OnCommand: func(command string, node *widgets.TreeNode) {
 			if command == "activate" {
 				fp.enter(node.ID)

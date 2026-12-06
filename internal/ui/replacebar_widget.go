@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"fmt"
 	"github.com/eugenioenko/ttt/internal/icons"
 	"github.com/eugenioenko/ttt/internal/term"
@@ -51,7 +52,7 @@ func NewReplaceBarWidget() *ReplaceBarWidget {
 	}
 
 	r.ReplaceInput = NewInputWidget()
-	r.ReplaceInput.Placeholder = "Replace"
+	r.ReplaceInput.Placeholder = i18n.T("Replace")
 	r.ReplaceInput.Actions = []InputAction{
 		{Label: string(icons.Rune(icons.Replace)), OnClick: func() {
 			if len(r.Matches) > 0 && r.OnReplace != nil {

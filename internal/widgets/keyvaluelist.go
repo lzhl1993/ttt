@@ -1,6 +1,7 @@
 package widgets
 
 import (
+	"github.com/eugenioenko/ttt/internal/i18n"
 	"github.com/eugenioenko/ttt/internal/term"
 	"github.com/eugenioenko/ttt/internal/textwidth"
 	"github.com/gdamore/tcell/v3"
@@ -18,6 +19,10 @@ type KeyValueListWidget struct {
 }
 
 func NewKeyValueListWidget(entries []KeyValueEntry) *KeyValueListWidget {
+	for i := range entries {
+		entries[i].Key = i18n.T(entries[i].Key)
+		entries[i].Value = i18n.T(entries[i].Value)
+	}
 	return &KeyValueListWidget{Entries: entries}
 }
 

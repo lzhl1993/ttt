@@ -3,6 +3,6 @@
 # Requires Go 1.25. Set GOROOT_BIN if go is not on PATH.
 set -euo pipefail
 cd "$(dirname "$0")"
-export PATH="${GOROOT_BIN:-/tmp/gotool/go/bin}:$PATH"
+export PATH="${GOROOT_BIN:-/c/Users/lzhl/tools/go/bin}:$PATH"
 go build -ldflags="-s -w -X main.version=$(git describe --tags --always)-zh" -o ttt-zh.exe ./cmd/ttt
 echo "built: $(pwd)/ttt-zh.exe"
